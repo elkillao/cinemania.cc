@@ -47,3 +47,9 @@ source-code/vendor/
 
 # Exclude the entire source-code backup directory
 source-code/
+
+# Firebase credentials
+public/firebase/
+
+# Config files with secrets (should use .env instead)
+config/services.php
