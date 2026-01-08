@@ -1,0 +1,1 @@
+{{ $tv_shows->links('vendor.pagination.default') }}

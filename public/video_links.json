@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Server 1 (1080p)",
+    "stream_key": "srv1_1080p_3489129482",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+  },
+  {
+    "label": "Server 2 (720p)",
+    "stream_key": "srv2_720p_2184728394",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+  },
+  {
+    "label": "Server 3 (480p)",
+    "stream_key": "srv3_480p_3928471938",
+    "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+  }
+]

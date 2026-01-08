@@ -1,0 +1,107 @@
+/*********************************
+/*  Privacy Start
+*********************************/
+.tabHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(var(--color-white-rgb), 0.17);
+
+    @include respond(tabland) {
+        flex-direction: column;
+    }
+    
+
+    .title {
+        font-family: var(--font-default);
+        font-size: 24px;
+        font-weight: var(--font-semibold);
+        line-height: 22px;
+        color: var(--color-white);
+        margin: 0;
+    }
+
+    .custom__tabs {
+        .nav {
+            margin-bottom: 0;
+
+            @include respond(phone) {
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            @include respond(phone-sm) {
+                border-radius: 6px;
+            }
+
+            li {
+                .nav-link {
+                    width: 100%;
+
+                    @include respond(phone) {
+                        font-size: 14px;
+                    }
+                    @include respond(phone-sm) {
+                        border-radius: 4px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.privacy__content {
+    .title {
+        font-family: var(--font-roboto);
+        font-size: 20px;
+        font-weight: var(--font-semibold);
+        line-height: 22px;
+        color: var(--color-white);
+        text-transform: capitalize;
+        margin-bottom: 16px;
+        margin-top: 40px;
+        text-transform: capitalize;
+
+        @include respond (phone) {
+            margin-top: 20px;
+        }
+    }
+    ul,
+    .list {
+        margin: 24px 0;
+        padding-left: 20px;
+        li {
+            font-family: var(--font-roboto);
+            font-size: 16px;
+            line-height: 24px;
+            color: rgba(var(--color-white-rgb), 0.7);
+            margin-bottom: 12px;
+
+            &:last-of-type {
+                margin-bottom: 0;
+            }
+        }
+    }
+    p {
+        font-family: var(--font-roboto);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        color: rgba(var(--color-white-rgb), 0.7);
+        margin-bottom: 0px;
+        margin-top: 24px;
+
+        &:last-of-type {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: var(--color-primary);
+        }
+    }
+}
+
+/*********************************
+/*  Privacy End
+*********************************/

@@ -1,0 +1,1 @@
+{{ $blogs->links('vendor.pagination.default') }}

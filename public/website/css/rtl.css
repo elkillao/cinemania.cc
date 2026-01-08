@@ -1,0 +1,61 @@
+/*********************************
+/* RTL Design Start
+*********************************/
+[dir="rtl"] .header__search .form-control {
+    padding: 10px 42px 10px 6px;
+}
+[dir="rtl"] .flyoutMenu .flyout__menu .header__search .form-control {
+    padding: 12px 46px 12px 4px;
+}
+
+[dir="rtl"] .flyoutMenu .flyout-main__menu li.has__dropdown .nav__link::after {
+    right: auto;
+    left: 0;
+}
+
+[dir="rtl"] .language__dropdown::after {
+    left: -15px;
+    right: auto;
+}
+
+[dir="rtl"] .language__dropdown .selected::after {
+    left: 0;
+    right: auto;
+}
+
+[dir="rtl"] .footer__widget .widget__list li p i,
+[dir="rtl"] .footer__widget .widget__list li a i {
+    transform: rotate(180deg);
+}
+
+[dir="rtl"] .custom__checkbox label {
+    padding-right: 26px;
+    padding-left: 0;
+}
+
+[dir="rtl"] .custom__checkbox label:before {
+    left: auto;
+    right: 0;
+}
+
+[dir="rtl"] .custom__checkbox input:checked + label::after {
+    right: 12px;
+}
+
+[dir="rtl"] .breadcrumb__area .link li::after {
+    left: -19px;
+    right: auto;
+}
+
+[dir="rtl"] .solid__btn {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .dropdown__list {
+    left: 0;
+    right: auto;
+}
+
+/*********************************
+/* RTL Design End
+*********************************/

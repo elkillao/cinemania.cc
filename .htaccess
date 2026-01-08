@@ -1,0 +1,204 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # =============================================
+    # BLOCK MALICIOUS BOTS & SCANNERS
+    # =============================================
+    
+    # Block security scanners & hacking tools
+    RewriteCond %{HTTP_USER_AGENT} (nmap|nikto|sqlmap|acunetix|nessus|netsparker|w3af|dirbuster|burpsuite|metasploit) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block spam & email harvesters
+    RewriteCond %{HTTP_USER_AGENT} (emailwolf|emailcollector|extractorpro|cherrypicker|mass\s?mailer|harvestbot) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block aggressive SEO/scraper bots
+    RewriteCond %{HTTP_USER_AGENT} (ahrefsbot|barkrowler|backlinksextendedbot|serankingbacklinksbot|blexbot|linkpadbot) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block known malicious crawlers
+    RewriteCond %{HTTP_USER_AGENT} (dotbot|doitbot|mj12bot|dataseobacklink|megaindex|zoominfobot) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block vulnerability scanners
+    RewriteCond %{HTTP_USER_AGENT} (owasp\s*zap|qualys|nessus|openvas|rapid7|tenable) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block aggressive foreign bots (rate limit instead of block if needed)
+    RewriteCond %{HTTP_USER_AGENT} (baiduspider|yandexbot|sogou|exabot) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block fake/impersonator bots
+    RewriteCond %{HTTP_USER_AGENT} (fakegooglebot|fakescanner|blackwidow|webbandit|weblayer) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block suspicious user agents
+    RewriteCond %{HTTP_USER_AGENT} ^$ [OR]
+    RewriteCond %{HTTP_USER_AGENT} ^(-|\.|$) [OR]
+    RewriteCond %{HTTP_USER_AGENT} (libwww|perl|python|ruby|java|jakarta|curl|wget|winhttp|httrack|htmlparser) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} (winhttp|microsoft\surl|msfrontpage|microsoft\sfrontpage) [NC]
+    RewriteRule .* - [F,L]
+    
+    # =============================================
+    # RATE LIMIT AGGRESSIVE BUT LEGIT BOTS
+    # =============================================
+    
+    # Rate limit SemrushBot (aggressive but legitimate)
+    RewriteCond %{HTTP_USER_AGENT} semrushbot [NC]
+    RewriteCond %{REQUEST_URI} !^/robots\.txt$
+    # If you have mod_ratelimit, uncomment:
+    # SetEnv rate-limit 1
+    
+    # Rate limit Amazonbot
+    RewriteCond %{HTTP_USER_AGENT} amazonbot [NC]
+    RewriteCond %{REQUEST_URI} !^/robots\.txt$
+    # SetEnv rate-limit 1
+    
+    # =============================================
+    # BLOCK BAD IPs & BOTNETS (Optional - add your own)
+    # =============================================
+    # Uncomment and add IPs you want to block:
+    # RewriteCond %{REMOTE_ADDR} ^123\.456\.789\. [OR]
+    # RewriteCond %{REMOTE_ADDR} ^321\.654\.987\.
+    # RewriteRule .* - [F,L]
+    
+    # =============================================
+    # BLOCK COMMON EXPLOIT ATTEMPTS
+    # =============================================
+    
+    # Block SQL injection attempts in query string
+    RewriteCond %{QUERY_STRING} (union.*select|select.*from|concat.*user|concat.*pass) [NC,OR]
+    RewriteCond %{QUERY_STRING} (base64_encode|%3Cscript|document\.cookie|javascript:) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_AGENT} (GLOBALS|_REQUEST|_GET|_POST|_COOKIE) [NC]
+    RewriteRule .* - [F,L]
+    
+    # Block PHP execution in uploads directory (security)
+    RewriteRule ^uploads/.*\.(php|php5|phtml)$ - [F,L]
+    
+    # =============================================
+    # EXISTING RULES (Your original configuration)
+    # =============================================
+    
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+</IfModule>
+
+# =============================================
+# PHP SETTINGS (Your original settings)
+# =============================================
+<IfModule mod_php.c>
+    # Increase file upload size limits
+    php_value upload_max_filesize 500M
+    php_value post_max_size 500M
+    php_value memory_limit 500M
+    php_value max_execution_time 1000
+    php_value max_input_time 1000
+    
+    # Security headers via PHP (fallback)
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# =============================================
+# ADDITIONAL SECURITY HEADERS
+# =============================================
+<IfModule mod_headers.c>
+    # Security headers
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # HSTS - Enable only if using HTTPS always
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    
+    # Block bots from certain file types
+    <FilesMatch "\.(log|ini|conf|sql|bak|backup|old)$">
+        Header set X-Robots-Tag "noindex, nofollow, noarchive"
+        Require all denied
+    </FilesMatch>
+    
+    # Protect wp-config.php if WordPress exists
+    <Files "wp-config.php">
+        Require all denied
+    </Files>
+</IfModule>
+
+# =============================================
+# BLOCK ACCESS TO SENSITIVE FILES
+# =============================================
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(log|ini|conf|sql|bak|backup|old|swp|swo)$">
+    Require all denied
+</FilesMatch>
+
+# Block access to .git directories
+RedirectMatch 404 /\.git
+
+# =============================================
+# CUSTOM ERROR PAGES (Optional)
+# =============================================
+# ErrorDocument 403 /errors/403.html
+# ErrorDocument 404 /errors/404.html
+# ErrorDocument 500 /errors/500.html
+
+# =============================================
+# CACHE CONTROL (Performance)
+# =============================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS & JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Fonts
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    
+    # Default
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# =============================================
+# GZIP COMPRESSION (Performance)
+# =============================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/x-httpd-php application/x-httpd-fastphp
+</IfModule>
